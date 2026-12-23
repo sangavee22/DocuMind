@@ -44,6 +44,7 @@ fun SplashScreen(){
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
             // App logo
+            //TODO later need to change the logo to custom vector image
             Box(
                 modifier = Modifier
                     .size(112.dp)

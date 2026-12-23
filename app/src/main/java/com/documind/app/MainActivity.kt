@@ -2,10 +2,12 @@
 package com.documind.app
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.documind.app.presentation.splash.SplashScreen
+import androidx.compose.ui.platform.LocalContext
+import com.documind.app.presentation.onboarding.OnboardingScreen
 import com.documind.app.ui.theme.DocuMindTheme
 
 class MainActivity : ComponentActivity() {
@@ -17,7 +19,18 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             DocuMindTheme {
-                SplashScreen()
+
+                val context = LocalContext.current
+
+                OnboardingScreen(
+                    onGetStarted = {
+                        Toast.makeText(
+                            context,
+                            "Welcome to DocuMind!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
             }
         }
     }
